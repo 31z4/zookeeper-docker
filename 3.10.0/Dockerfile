@@ -27,13 +27,12 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         dirmngr \
-        gosu \
         gnupg \
         netcat \
         wget; \
     rm -rf /var/lib/apt/lists/*; \
-# Verify that gosu binary works
-    gosu nobody true
+# Verify that setpriv (util-linux) can drop privileges
+    setpriv --reuid=nobody --regid=nogroup --init-groups true
 
 ARG GPG_KEY=3F7A1D16FA4217B1DC75E1C9FFE35B7F15DFA1BA
 ARG SHORT_DISTRO_NAME=zookeeper-3.10.0

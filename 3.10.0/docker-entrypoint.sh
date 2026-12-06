@@ -5,7 +5,8 @@ set -e
 # Allow the container to be started with `--user`
 if [[ "$1" = 'zkServer.sh' && "$(id -u)" = '0' ]]; then
     chown -R zookeeper "$ZOO_DATA_DIR" "$ZOO_DATA_LOG_DIR" "$ZOO_LOG_DIR"
-    exec gosu zookeeper "$0" "$@"
+    export HOME=~zookeeper
+    exec setpriv --reuid=zookeeper --regid=zookeeper --init-groups "$0" "$@"
 fi
 
 # Generate the config only if it doesn't exist
